@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+ * Flagship Hybrid Academic Theme Tokens
+ * - Dark mode (default): DeepMind / OpenAI restrained obsidian tech
+ * - Light mode (toggle): Anthropic / Thinking Machines warm editorial
+ * ========================================================= */
+
+:root {
+  --bg: #f6f3ec;
+  --bg-subtle: #efeae0;
+  --surface: #ffffff;
+  --surface-hover: #fcfaf6;
+  --border: rgba(28, 27, 24, 0.10);
+  --border-strong: rgba(180, 83, 60, 0.36);
+  --text-primary: #1c1b18;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --accent: #b4533c;
+  --accent-text: #9a3412;
+  --accent-soft: rgba(180, 83, 60, 0.11);
+  --link: #1d4ed8;
+  --spot: rgba(180, 83, 60, 0.09);
+  --badge-green-bg: rgba(5, 150, 105, 0.11);
+  --badge-green-fg: #047857;
+  --badge-amber-bg: rgba(217, 119, 6, 0.12);
+  --badge-amber-fg: #b45309;
+  --code-bg: #efeae0;
+  --code-fg: #292524;
+  --nav-bg: rgba(246, 243, 236, 0.82);
+  --glow-a: rgba(180, 83, 60, 0.14);
+  --glow-b: rgba(37, 99, 235, 0.06);
+}
+
+html.dark {
+  --bg: #0a0d14;
+  --bg-subtle: #0f1420;
+  --surface: rgba(255, 255, 255, 0.032);
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(96, 165, 250, 0.38);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #60a5fa;
+  --accent-text: #93c5fd;
+  --accent-soft: rgba(59, 130, 246, 0.15);
+  --link: #93c5fd;
+  --spot: rgba(96, 165, 250, 0.15);
+  --badge-green-bg: rgba(16, 185, 129, 0.16);
+  --badge-green-fg: #6ee7b7;
+  --badge-amber-bg: rgba(245, 158, 11, 0.16);
+  --badge-amber-fg: #fcd34d;
+  --code-bg: #060911;
+  --code-fg: #93c5fd;
+  --nav-bg: rgba(10, 13, 20, 0.78);
+  --glow-a: rgba(59, 130, 246, 0.22);
+  --glow-b: rgba(99, 102, 241, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    transition: background-color 0.28s ease, color 0.28s ease;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
+  }
+}
+
+/* Subtle tech grid backdrop (dark mode only) */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 100%);
+}
+
+html:not(.dark) .hero-grid {
+  opacity: 0;
+}
+
+/* Restrained mouse-tracking spotlight cards */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+/* Jon Barron style hover teaser crossfade */
+.teaser-box .teaser-hover {
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.35s ease;
+}
+
+.spotlight-card:hover .teaser-box .teaser-hover {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.pulse-dot {
+  animation: softPulse 2.4s ease-in-out infinite;
+}
+
+/* Subtle section fade-in */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

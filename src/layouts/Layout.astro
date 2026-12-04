@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = profile.siteTitle,
+  description = profile.siteDescription,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+
+    <!-- 默认采用深色科技模式，若用户手动切换过浅色学术模式则记住偏好（防止闪烁） -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme-mode');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen font-sans antialiased relative overflow-x-hidden">
+    <!-- Subtle Atmospheric Top Glow -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-x-0 top-0 h-[520px] -z-10 overflow-hidden"
+    >
+      <div class="hero-grid absolute inset-0 transition-opacity duration-300"></div>
+      <div
+        class="absolute -top-36 right-[-8%] w-[520px] h-[420px] rounded-full blur-[90px]"
+        style="background: radial-gradient(circle, var(--glow-a), var(--glow-b) 55%, transparent 72%);"
+      ></div>
+      <div
+        class="absolute -top-24 left-[-12%] w-[420px] h-[360px] rounded-full blur-[100px]"
+        style="background: radial-gradient(circle, var(--glow-b), transparent 70%);"
+      ></div>
+    </div>
+
+    <slot />
+
+    <!-- Global lightweight interactions: Spotlight hover, Theme toggle, Copy toast -->
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', function () {
+        // 1. Spotlight hover cursor tracking
+        document.querySelectorAll('.spotlight-card').forEach(function (card) {
+          card.addEventListener('mousemove', function (e) {
+            var rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', e.clientX - rect.left + 'px');
+            card.style.setProperty('--my', e.clientY - rect.top + 'px');
+          });
+        });
+
+        // 2. Theme toggle button
+        var toggleBtn = document.getElementById('theme-toggle');
+        var labelEl = document.getElementById('theme-toggle-label');
+        var iconDark = document.getElementById('icon-moon');
+        var iconLight = document.getElementById('icon-sun');
+
+        function syncThemeUI() {
+          var isDark = document.documentElement.classList.contains('dark');
+          if (labelEl) labelEl.textContent = isDark ? '暖调浅色' : '暗黑科技';
+          if (iconDark) iconDark.classList.toggle('hidden', isDark);
+          if (iconLight) iconLight.classList.toggle('hidden', !isDark);
+        }
+
+        syncThemeUI();
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            var isDark = document.documentElement.classList.toggle('dark');
+            try {
+              localStorage.setItem('theme-mode', isDark ? 'dark' : 'light');
+            } catch (e) {}
+            syncThemeUI();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
