@@ -1,18 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
   <rect width="320" height="200" fill="#0f172a"/>
-  <g stroke="#f59e0b" stroke-width="4" stroke-linecap="round">
-    <line x1="48" y1="115" x2="48" y2="85"/>
-    <line x1="68" y1="130" x2="68" y2="70"/>
-    <line x1="88" y1="142" x2="88" y2="58"/>
-    <line x1="108" y1="120" x2="108" y2="80"/>
-    <line x1="128" y1="136" x2="128" y2="64"/>
-    <line x1="148" y1="148" x2="148" y2="52"/>
-    <line x1="168" y1="126" x2="168" y2="74"/>
-    <line x1="188" y1="140" x2="188" y2="60"/>
-    <line x1="208" y1="118" x2="208" y2="82"/>
-    <line x1="228" y1="134" x2="228" y2="66"/>
-    <line x1="248" y1="124" x2="248" y2="76"/>
-    <line x1="268" y1="112" x2="268" y2="88"/>
-  </g>
-  <text x="160" y="176" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, Consolas, monospace" font-size="13" letter-spacing="1.5">SPEECH REPRESENTATION</text>
+  <rect x="26" y="42" width="76" height="86" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="64" y="82" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, Consolas, monospace" font-size="10">Stage 1</text>
+  <text x="64" y="98" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="9.5">Local</text>
+  <line x1="102" y1="85" x2="122" y2="85" stroke="#94a3b8" stroke-width="1.8"/>
+  <rect x="122" y="34" width="76" height="102" rx="8" fill="rgba(129,140,248,0.16)" stroke="#818cf8" stroke-width="1.8"/>
+  <text x="160" y="82" text-anchor="middle" fill="#e0e7ff" font-family="ui-monospace, Consolas, monospace" font-size="10">Stage 2</text>
+  <text x="160" y="98" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="9.5">Temporal</text>
+  <line x1="198" y1="85" x2="218" y2="85" stroke="#94a3b8" stroke-width="1.8"/>
+  <rect x="218" y="48" width="76" height="74" rx="8" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.8"/>
+  <text x="256" y="89" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, Consolas, monospace" font-size="10.5">AD Pred</text>
+  <text x="160" y="178" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="11.5" letter-spacing="1.2">DSTC-NET · IEEE SPL 2026</text>
 </svg>

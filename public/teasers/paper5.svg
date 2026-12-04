@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <rect width="320" height="200" fill="#0f172a"/>
+  <rect x="26" y="42" width="114" height="80" rx="10" fill="rgba(16,185,129,0.14)" stroke="#34d399" stroke-width="1.8"/>
+  <text x="83" y="78" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="10.5">Spontaneous</text>
+  <text x="83" y="95" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="10">Speech + ASR</text>
+  <path d="M140 82 H180" stroke="#94a3b8" stroke-width="1.8"/>
+  <rect x="180" y="42" width="114" height="80" rx="10" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="237" y="78" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, Consolas, monospace" font-size="10.5">LLM Semantic</text>
+  <text x="237" y="95" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="10">Risk Cues</text>
+  <text x="160" y="178" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="11.5" letter-spacing="1.2">INTERSPEECH 2025 · SW1</text>
+</svg>

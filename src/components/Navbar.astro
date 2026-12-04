@@ -16,23 +16,9 @@ import { profile } from '../data/profile';
       <span>{profile.name}</span>
     </a>
 
-    <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm" style="color: var(--text-secondary);">
-      <a href="#about" class="hidden sm:inline hover:opacity-100 transition-colors hover:text-[var(--text-primary)]">About</a>
+    <nav class="flex items-center gap-5 text-xs sm:text-sm" style="color: var(--text-secondary);">
       <a href="#publications" class="hover:text-[var(--text-primary)] transition-colors">Publications</a>
-      <a href="#projects" class="hidden sm:inline hover:text-[var(--text-primary)] transition-colors">Projects</a>
-      <a href="#experience" class="hidden md:inline hover:text-[var(--text-primary)] transition-colors">Experience</a>
-
-      {profile.links.cv && (
-        <a
-          href={profile.links.cv}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-2.5 py-1 rounded-full text-xs font-medium transition-opacity hover:opacity-85"
-          style="background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-strong);"
-        >
-          CV ↗
-        </a>
-      )}
+      <a href="#awards" class="hover:text-[var(--text-primary)] transition-colors">Awards</a>
 
       <button
         id="theme-toggle"

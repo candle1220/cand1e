@@ -4,7 +4,17 @@ export interface NewsItem {
   link?: string;
 }
 
-export interface TimelineItem {
+export interface AwardItem {
+  rank: string;
+  title: string;
+  venue: string;
+  year: string;
+  metric: string;
+  detail: string;
+  link?: string;
+}
+
+export interface BackgroundItem {
   period: string;
   role: string;
   org: string;
@@ -12,111 +22,121 @@ export interface TimelineItem {
 }
 
 export interface Profile {
-  /** 英文/拼音名，同时用于自动加粗论文作者栏中的本人姓名 */
+  /** 英文名（自动在论文作者栏中加粗下划线高亮） */
   name: string;
-  /** 可选中文名（留空则不显示） */
   chineseName?: string;
-  /** 头像占位缩写（当你放入真实头像 public/avatar.jpg 后可配置 avatar 字段） */
   initials: string;
-  /** 真实头像路径，例如 '/avatar.jpg'；留空则显示极简字母徽章 */
+  /** 可选头像路径，例如 '/avatar.jpg'；留空时采用极简无头像排版 */
   avatar?: string;
-  /** 个人定位短标签 */
-  statusBadge: string;
-  /** 身份与单位 */
-  role: string;
   affiliation: string;
-  location: string;
-  /** 首屏大字报式核心研究主张 */
-  headline: string;
-  /** 个人简介段落（支持简洁 HTML 加粗） */
+  tagline: string;
   bio: string[];
-  /** 研究方向关键词 */
-  researchInterests: string[];
-  /** 站点元数据 */
   siteTitle: string;
   siteDescription: string;
-  /** 外部学术与社交链接（留空的项目会自动隐藏） */
   links: {
-    email?: string;
     scholar?: string;
     github?: string;
-    orcid?: string;
-    x?: string;
-    cv?: string;
+    email?: string;
   };
-  /** 近期动态 News */
   news: NewsItem[];
-  /** 教育与科研经历 */
-  education: TimelineItem[];
-  /** 学术服务与荣誉 */
-  honors: string[];
+  awards: AwardItem[];
+  background: BackgroundItem[];
 }
 
-// =========================================================================
-// TODO: 把下面的个人信息替换为你的真实资料，保存后 git push 即可自动更新上线
-// =========================================================================
 export const profile: Profile = {
-  name: 'Your Name',
-  chineseName: '',
-  initials: 'YN',
-  avatar: '', // 放入 public/avatar.jpg 后改成 '/avatar.jpg'
-  statusBadge: 'AI RESEARCHER · SPEECH & MULTIMODAL REASONING',
-  role: 'M.S. Student / AI Researcher',
-  affiliation: 'Your University / Lab',
-  location: 'China',
-  headline: 'Building context-aware speech & multimodal intelligence.',
+  name: 'Yifan Gao',
+  chineseName: '高一凡',
+  initials: 'YG',
+  avatar: '',
+  affiliation: 'OPPO AI Center · Speech & Audio AI',
+  tagline: 'Researching speech recognition, audio deepfake detection, speech synthesis, and clinical speech intelligence.',
   bio: [
-    'I am an AI researcher focusing on <strong>speech understanding, multimodal foundation models, and contextual reasoning</strong>. My work investigates how acoustic signals and linguistic context interact in real-world recognition and cognitive analysis tasks.',
-    'Previously, I worked on open-source benchmarks and multimodal acoustic-linguistic frameworks published at leading speech conferences such as <strong>Interspeech</strong> and <strong>ICASSP</strong>.',
+    'I am a speech & audio AI researcher at <strong>OPPO AI Center</strong>. Previously, I received my M.S. in Computer Science and Technology from <strong>Sichuan University</strong> (2026) and worked as a Speech LLM Research Intern at <strong>Shanghai AI Laboratory</strong>.',
+    'My research focuses on <strong>contextual speech recognition</strong>, <strong>all-type audio deepfake detection</strong>, <strong>speech generation</strong>, and <strong>multimodal speech health</strong>, with first-author publications in ACM MM, ICASSP, Interspeech, and IEEE Signal Processing Letters.',
   ],
-  researchInterests: [
-    'Speech Recognition & Understanding',
-    'Implicit Context Modeling',
-    'Multimodal LLMs',
-    'Self-Supervised Speech Representations',
-  ],
-  siteTitle: 'Your Name — AI Researcher',
+  siteTitle: 'Yifan Gao — Speech & Audio AI Researcher',
   siteDescription:
-    'Personal academic homepage featuring research, publications, open-source benchmarks, and CV.',
+    'Academic homepage of Yifan Gao (高一凡), Speech & Audio AI Researcher at OPPO AI Center. Publications, benchmarks, and international challenge awards.',
   links: {
-    email: 'mailto:hello@cand1e.com',
-    scholar: 'https://scholar.google.com/',
+    scholar: 'https://scholar.google.com/citations?user=0AYvN4IAAAAJ',
     github: 'https://github.com/candle1220',
-    orcid: '',
-    x: '',
-    cv: '/cv.pdf', // 把简历 PDF 放到 public/cv.pdf 即可直接下载
+    email: 'mailto:486203604@qq.com',
   },
   news: [
     {
-      date: '2026.03',
-      content: 'Released open-source benchmark and evaluation toolkit on GitHub.',
+      date: '2026.09',
+      content: 'Released HearInContext, an open bilingual benchmark for implicit context in ASR.',
+      link: 'https://github.com/OPPO-Mente-Lab/HearInContext',
+    },
+    {
+      date: '2026.08',
+      content: 'Won 1st Place in ACM MM 2026 AT-ADD Track 2 (96.10% Macro-F1); paper accepted to ACM MM 2026.',
+      link: 'https://doi.org/10.1145/3767308.3836630',
+    },
+    {
+      date: '2026.01',
+      content: 'DSTC-Net accepted to IEEE Signal Processing Letters.',
+      link: 'https://doi.org/10.1109/LSP.2026.3655341',
     },
     {
       date: '2025.08',
-      content: 'One first-author paper accepted to Interspeech 2025.',
-    },
-    {
-      date: '2025.04',
-      content: 'Presented our speech representation work at IEEE ICASSP 2025.',
+      content: 'Won 1st Place (1/188) in Interspeech 2025 SpeechWellness Challenge & 1st Place (1/106) in ICASSP 2025 PROCESS Challenge.',
     },
   ],
-  education: [
+  awards: [
+    {
+      rank: '1st Place',
+      title: 'AT-ADD Grand Challenge (Track 2) — Champion',
+      venue: 'ACM Multimedia 2026',
+      year: '2026',
+      metric: '96.10% Macro-F1',
+      detail:
+        'Ranked 1st on the final leaderboard for All-Type Audio Deepfake Detection across speech, environmental sound, singing voice, and music via hidden-domain routing.',
+      link: 'https://doi.org/10.1145/3767308.3836630',
+    },
+    {
+      rank: '1st / 188',
+      title: 'The 1st SpeechWellness Challenge — Champion',
+      venue: 'Interspeech 2025',
+      year: '2025',
+      metric: '+23% over Baseline',
+      detail:
+        'Ranked 1st among 72 global teams and 188 submitted models (organized by Tsinghua University & Shanghai AI Lab) using interpretable LLM semantic features from spontaneous speech.',
+      link: 'https://speechwellness.github.io/',
+    },
+    {
+      rank: '1st / 106',
+      title: 'PROCESS Signal Processing Grand Challenge — Champion',
+      venue: 'IEEE ICASSP 2025',
+      year: '2025',
+      metric: '+10% F1 · Oral',
+      detail:
+        'Ranked 1st among 37 teams and 106 models (organized by Univ. of Sheffield & Univ. of Edinburgh) on spontaneous-speech cognitive decline prediction; invited for Oral & Poster.',
+      link: 'https://processchallenge.github.io/finalresults',
+    },
+  ],
+  background: [
+    {
+      period: '2026 – Present',
+      role: 'Speech & Audio AI Researcher',
+      org: 'OPPO AI Center',
+      detail: 'Contextual speech recognition (HearInContext) and all-type audio deepfake detection.',
+    },
+    {
+      period: '2025 – 2026',
+      role: 'Speech LLM Algorithm Intern',
+      org: 'Shanghai AI Laboratory',
+      detail: 'Co-authored BELLE-TTS (Bayesian multi-teacher speech synthesis) and speech-LLM pathology understanding.',
+    },
     {
       period: '2023 – 2026',
-      role: 'M.S. in Computer Science / Artificial Intelligence',
-      org: 'Your University',
-      detail: 'Research on speech processing, multimodal learning, and contextual ASR.',
+      role: 'M.S. in Computer Science and Technology',
+      org: 'Sichuan University · College of Computer Science',
     },
     {
-      period: '2019 – 2023',
-      role: 'B.E. in Computer Science and Technology',
-      org: 'Your Undergraduate University',
-      detail: 'Core coursework in machine learning, algorithms, and computer systems.',
+      period: '2018 – 2022',
+      role: 'B.E. in Instrument Science and Technology',
+      org: 'Sichuan University · College of Mechanical Engineering',
     },
-  ],
-  // TODO: 替换为你的真实奖学金、荣誉或审稿服务
-  honors: [
-    'National Scholarship / Academic Excellence Award',
-    'Reviewer & Volunteer for Speech & AI Conferences',
   ],
 };
