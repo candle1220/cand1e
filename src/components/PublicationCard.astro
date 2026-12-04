@@ -28,19 +28,19 @@ const linkEntries = [
   data-categories={pub.categories.join(',')}
 >
   <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
-    <!-- Left Real Paper Figure (Clickable -> arXiv / Paper) -->
+    <!-- Left Bespoke Scientific Visual (Clickable -> arXiv / Paper) -->
     <a
       href={pub.primaryUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="w-full sm:w-52 h-28 rounded-xl overflow-hidden shrink-0 bg-white p-2 flex items-center justify-center border transition-all duration-200 group-hover:shadow-md"
-      style="border-color: var(--border);"
+      class="w-full sm:w-52 aspect-[20/11] rounded-xl overflow-hidden shrink-0 border transition-all duration-300 group-hover:border-[var(--border-strong)] group-hover:shadow-lg"
+      style="border-color: var(--border); background: #0a0f1c;"
       title={`Open ${pub.title}`}
     >
       <img
         src={pub.teaser}
-        alt={`${pub.title} architecture`}
-        class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+        alt={`${pub.title} visual`}
+        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
       />
     </a>
 

@@ -5,13 +5,13 @@ export interface Publication {
   title: string;
   /** 作者列表，保留真实姓名；与 profile.authorName 一致的名字自动加粗高亮 */
   authors: string[];
-  /** 简洁会议/期刊名（含年份，不重复显示） */
+  /** 简洁会议/期刊名（含年份） */
   venue: string;
   venueTone?: VenueTone;
   highlight?: string;
   categories: string[];
   summary: string;
-  /** 论文真实架构图（位于 public/teasers/） */
+  /** 与整站风格统一的科研视觉图（位于 public/teasers/） */
   teaser: string;
   /** 点击标题和图片直接跳转的主链接（优先 arXiv，无 arXiv 则为官方论文页） */
   primaryUrl: string;
@@ -31,11 +31,11 @@ export const publications: Publication[] = [
     authors: ['Yifan Gao', 'Yao Tian', 'Hongbin Suo', 'Haonan Lu'],
     venue: 'ACM MM 2026',
     venueTone: 'blue',
-    highlight: 'AT-ADD 1st Place',
+    highlight: '🏆 AT-ADD 1st Place',
     categories: ['ASR & Audio'],
     summary:
-      'BEATs audio-type router paired with Speech-XLSR and EAT expert branches for heterogeneous audio deepfake detection (96.10% Macro-F1).',
-    teaser: '/teasers/atadd.png',
+      'Treats unknown audio type as a hidden domain condition, dynamically routing speech, sound, singing, and music to specialized experts for 96.10% Macro-F1.',
+    teaser: '/teasers/atadd.svg',
     primaryUrl: 'https://arxiv.org/abs/2608.00493',
     links: {
       arxiv: 'https://arxiv.org/abs/2608.00493',
@@ -58,8 +58,8 @@ export const publications: Publication[] = [
     highlight: 'Benchmark',
     categories: ['ASR & Audio'],
     summary:
-      'Bilingual (ZH/EN) benchmark of 3,764 test cases probing implicit conversational context resolution in ASR and speech LLMs.',
-    teaser: '/teasers/hearincontext.png',
+      'Can ASR models resolve homophones from unspoken conversational cues? A 3,764-case bilingual benchmark evaluating implicit contextual reasoning without hurting general WER.',
+    teaser: '/teasers/hearincontext.svg',
     primaryUrl: 'https://arxiv.org/abs/2609.18680',
     links: {
       arxiv: 'https://arxiv.org/abs/2609.18680',
@@ -81,8 +81,8 @@ export const publications: Publication[] = [
     venueTone: 'blue',
     categories: ['Speech Health'],
     summary:
-      'Dual-stage temporal modeling (ISTA + CSCA) uniting frame-level acoustics and global context for Alzheimer\'s speech detection.',
-    teaser: '/teasers/dstcnet.png',
+      'Bridges microscopic acoustic anomalies and long-form discourse dynamics through dual-stage temporal context aggregation for early cognitive screening.',
+    teaser: '/teasers/dstcnet.svg',
     primaryUrl: 'https://arxiv.org/abs/2502.13064',
     links: {
       arxiv: 'https://arxiv.org/abs/2502.13064',
@@ -104,8 +104,8 @@ export const publications: Publication[] = [
     venueTone: 'blue',
     categories: ['Speech Generation'],
     summary:
-      'Bayesian evidential sampling and multi-teacher distillation on continuous autoregressive speech synthesis (BELLE-TTS).',
-    teaser: '/teasers/belle-tts.png',
+      'Unifies evidential Bayesian sampling with multi-teacher distillation in single-stage continuous TTS, making zero-shot speech synthesis markedly more stable.',
+    teaser: '/teasers/belle-tts.svg',
     primaryUrl: 'https://arxiv.org/abs/2510.24372',
     links: {
       arxiv: 'https://arxiv.org/abs/2510.24372',
@@ -123,11 +123,11 @@ export const publications: Publication[] = [
     authors: ['Yifan Gao', 'Jiao Fu', 'Long Guo', 'Hong Liu'],
     venue: 'Interspeech 2025',
     venueTone: 'green',
-    highlight: '1st / 188',
+    highlight: '🏆 1st / 188',
     categories: ['Speech Health'],
     summary:
-      'Fuses acoustic embeddings with interpretable LLM semantic cues from spontaneous speech (+23% over baseline).',
-    teaser: '/teasers/speechwellness.png',
+      'Pairs acoustic representations with interpretable LLM semantic reasoning on spontaneous speech, outperforming the official baseline by 23% to rank 1st out of 188.',
+    teaser: '/teasers/speechwellness.svg',
     primaryUrl: 'https://www.isca-archive.org/interspeech_2025/gao25e_interspeech.html',
     links: {
       paper: 'https://www.isca-archive.org/interspeech_2025/gao25e_interspeech.html',
@@ -145,11 +145,11 @@ export const publications: Publication[] = [
     authors: ['Yifan Gao', 'Long Guo', 'Hong Liu'],
     venue: 'IEEE ICASSP 2025',
     venueTone: 'amber',
-    highlight: 'Oral · 1st / 106',
+    highlight: '🏆 Oral · 1st / 106',
     categories: ['Speech Health'],
     summary:
-      'Multimodal acoustic-semantic temporal modeling pipeline for cognitive decline detection (+10% F1, invited Oral).',
-    teaser: '/teasers/process.png',
+      'Aligns spontaneous acoustic prosody and linguistic semantics in a unified temporal architecture, lifting F1 by 10% over baseline to win 1st place and an invited Oral.',
+    teaser: '/teasers/process.svg',
     primaryUrl: 'https://ieeexplore.ieee.org/document/10887657',
     links: {
       paper: 'https://ieeexplore.ieee.org/document/10887657',
