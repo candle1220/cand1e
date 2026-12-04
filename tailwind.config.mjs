@@ -5,9 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Newsreader"', 'Georgia', '"Times New Roman"', '"Songti SC"', '"Noto Serif SC"', 'serif'],
-        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', '"Fira Code"', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
+        serif: ['"Newsreader"', 'Georgia', '"Noto Serif SC"', 'serif'],
+        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
       },
     },
   },
