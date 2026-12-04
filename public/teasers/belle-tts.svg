@@ -1,47 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" fill="none">
   <defs>
-    <radialGradient id="bg4" cx="50%" cy="60%" r="72%">
-      <stop offset="0%" stop-color="#2e1065" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#0b0f1b" stop-opacity="1"/>
+    <radialGradient id="belle-bg" cx="50%" cy="55%" r="72%">
+      <stop offset="0%" stop-color="#2e1065" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#0a0f1d" stop-opacity="1"/>
     </radialGradient>
-    <linearGradient id="bell1" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.02"/>
+    <linearGradient id="belle-fill" x1="200" y1="42" x2="200" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="bell2" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
-    </linearGradient>
-    <linearGradient id="bell3" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.02"/>
+    <linearGradient id="belle-stroke" x1="70" y1="180" x2="330" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#e9d5ff"/>
+      <stop offset="100%" stop-color="#f472b6"/>
     </linearGradient>
   </defs>
 
-  <rect width="400" height="220" fill="url(#bg4)"/>
+  <rect width="400" height="225" fill="url(#belle-bg)"/>
 
-  <!-- Subtle coordinate hairlines -->
-  <line x1="28" y1="166" x2="372" y2="166" stroke="#475569" stroke-opacity="0.45" stroke-width="1"/>
-  <line x1="200" y1="28" x2="200" y2="166" stroke="#c084fc" stroke-opacity="0.3" stroke-dasharray="3 4"/>
+  <!-- Baseline -->
+  <line x1="48" y1="180" x2="352" y2="180" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
 
-  <!-- Multi-Teacher Distributions -->
-  <path d="M 32 166 C 84 166, 108 76, 152 76 C 196 76, 224 166, 286 166 Z" fill="url(#bell2)"/>
-  <path d="M 32 166 C 84 166, 108 76, 152 76 C 196 76, 224 166, 286 166" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8"/>
+  <!-- Teacher Distribution A (Left, Sky) -->
+  <path d="M 52 180 C 102 180, 120 96, 162 96 C 204 96, 222 180, 272 180" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" opacity="0.72"/>
 
-  <path d="M 116 166 C 176 166, 206 84, 250 84 C 294 84, 316 166, 368 166 Z" fill="url(#bell3)"/>
-  <path d="M 116 166 C 176 166, 206 84, 250 84 C 294 84, 316 166, 368 166" stroke="#f472b6" stroke-width="1.6" stroke-opacity="0.75"/>
+  <!-- Teacher Distribution B (Right, Rose) -->
+  <path d="M 128 180 C 178 180, 196 96, 238 96 C 280 96, 298 180, 348 180" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round" opacity="0.72"/>
 
-  <!-- Distilled Bayesian Evidential Distribution -->
-  <path d="M 70 166 C 134 166, 160 36, 200 36 C 240 36, 266 166, 330 166 Z" fill="url(#bell1)"/>
-  <path d="M 70 166 C 134 166, 160 36, 200 36 C 240 36, 266 166, 330 166" stroke="#e9d5ff" stroke-width="2.4"/>
+  <!-- Unified Bayesian Posterior Curve -->
+  <path d="M 78 180 C 138 180, 158 50, 200 50 C 242 50, 262 180, 322 180 Z" fill="url(#belle-fill)"/>
+  <path d="M 78 180 C 138 180, 158 50, 200 50 C 242 50, 262 180, 322 180" stroke="url(#belle-stroke)" stroke-width="4.5" stroke-linecap="round"/>
 
-  <!-- Sampled Continuous Latent Tokens -->
-  <circle cx="152" cy="76" r="3.5" fill="#38bdf8"/>
-  <circle cx="250" cy="84" r="3.5" fill="#f472b6"/>
-  <circle cx="200" cy="36" r="5" fill="#ffffff" stroke="#c084fc" stroke-width="2.2"/>
-  <circle cx="182" cy="110" r="2.5" fill="#e9d5ff" opacity="0.8"/>
-  <circle cx="216" cy="96" r="2.5" fill="#bae6fd" opacity="0.8"/>
-  <circle cx="204" cy="132" r="2.5" fill="#fbcfe8" opacity="0.8"/>
-
-  <text x="200" y="196" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, Consolas, monospace" font-size="10" letter-spacing="1.6">BAYESIAN MULTI-TEACHER TTS</text>
+  <!-- Peak Posterior Mode Indicator -->
+  <line x1="200" y1="50" x2="200" y2="180" stroke="#e9d5ff" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
+  <circle cx="200" cy="50" r="7" fill="#f8fafc"/>
 </svg>
