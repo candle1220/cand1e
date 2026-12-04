@@ -79,7 +79,7 @@ export const profile: Profile = {
   siteDescription:
     'Personal academic homepage featuring research, publications, open-source benchmarks, and CV.',
   links: {
-    email: 'mailto:hello@yourdomain.com',
+    email: 'mailto:hello@cand1e.com',
     scholar: 'https://scholar.google.com/',
     github: 'https://github.com/candle1220',
     orcid: '',
