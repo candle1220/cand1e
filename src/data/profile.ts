@@ -79,7 +79,7 @@ export const profile: Profile = {
   awards: [
     {
       rank: '1st Place',
-      title: 'AT-ADD Grand Challenge (Track 2)',
+      title: 'AT-ADD Challenge (Track 2)',
       venue: 'ACM MM 2026',
       metric: '96.10% Macro-F1',
       summary: 'All-type audio deepfake detection across speech, sound, singing, and music.',
