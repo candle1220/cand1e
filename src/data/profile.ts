@@ -44,11 +44,11 @@ export const profile: Profile = {
   displayName: 'Cand1e',
   authorName: 'Yifan Gao',
   avatar: '/avatar.jpg',
-  affiliation: 'OPPO AI Center · Speech & Audio AI',
-  bio: 'Speech & Audio AI researcher at <strong>OPPO AI Center</strong> (M.S. in CS, Sichuan University; previously interned at <strong>Shanghai AI Laboratory</strong>). Focused on contextual speech recognition, audio deepfake detection, speech synthesis, and speech health.',
-  siteTitle: 'Cand1e — Speech & Audio AI',
+  affiliation: 'OPPO AI Center · Speech Recognition & Interaction',
+  bio: 'Researcher at <strong>OPPO AI Center</strong> (M.S. in CS, Sichuan University; previously interned at <strong>Shanghai AI Laboratory</strong>). Focused on <strong>speech recognition</strong> and <strong>spoken interaction</strong>.',
+  siteTitle: 'Cand1e — Speech Recognition & Interaction',
   siteDescription:
-    'Academic homepage of Cand1e — research in contextual ASR, audio deepfake detection, speech synthesis, and clinical speech intelligence.',
+    'Academic homepage of Cand1e — focused on speech recognition and spoken interaction.',
   links: {
     scholar: 'https://scholar.google.com/citations?user=0AYvN4IAAAAJ',
     github: 'https://github.com/candle1220',
@@ -57,28 +57,28 @@ export const profile: Profile = {
   news: [
     {
       date: '2026.09',
-      content: 'Released HearInContext, an open bilingual ASR benchmark.',
+      content: '🎉 Released HearInContext, an open bilingual ASR benchmark.',
       link: 'https://arxiv.org/abs/2609.18680',
     },
     {
       date: '2026.08',
-      content: '1st Place in ACM MM 2026 AT-ADD Track 2 (96.10% Macro-F1).',
+      content: '🏆 1st Place in ACM MM 2026 AT-ADD Track 2 (96.10% Macro-F1); 🎉 paper accepted to ACM MM 2026.',
       link: 'https://at-add.com',
     },
     {
       date: '2026.01',
-      content: 'DSTC-Net accepted to IEEE Signal Processing Letters.',
+      content: '🎉 DSTC-Net accepted to IEEE Signal Processing Letters.',
       link: 'https://arxiv.org/abs/2502.13064',
     },
     {
       date: '2025.08',
-      content: '1st Place in Interspeech SpeechWellness (1/188) & ICASSP PROCESS (1/106).',
+      content: '🏆 1st Place in Interspeech SpeechWellness (1/188) & ICASSP PROCESS (1/106).',
       link: 'https://speechwellness.github.io/',
     },
   ],
   awards: [
     {
-      rank: '1st Place',
+      rank: '🏆 1st Place',
       title: 'AT-ADD Challenge (Track 2)',
       venue: 'ACM MM 2026',
       metric: '96.10% Macro-F1',
@@ -86,7 +86,7 @@ export const profile: Profile = {
       homepage: 'https://at-add.com',
     },
     {
-      rank: '1st / 188',
+      rank: '🏆 1st / 188',
       title: 'The 1st SpeechWellness Challenge',
       venue: 'Interspeech 2025',
       metric: '+23% vs. Baseline',
@@ -94,7 +94,7 @@ export const profile: Profile = {
       homepage: 'https://speechwellness.github.io/',
     },
     {
-      rank: '1st / 106',
+      rank: '🏆 1st / 106',
       title: 'PROCESS Signal Processing Challenge',
       venue: 'IEEE ICASSP 2025',
       metric: '+10% F1 · Oral',
