@@ -78,20 +78,11 @@ const linkEntries = [
       <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
         {pub.authors.map((author, idx) => {
           const isSelf = author.toLowerCase().includes(profile.name.toLowerCase());
-          return (
-            <>
-              {isSelf ? (
-                <strong
-                  class="font-semibold underline decoration-1 underline-offset-4"
-                  style="color: var(--text-primary);"
-                >
-                  {author}
-                </strong>
-              ) : (
-                <span>{author}</span>
-              )}
-              {idx < pub.authors.length - 1 && ', '}
-            </>
+          const sep = idx < pub.authors.length - 1 ? ', ' : '';
+          return isSelf ? (
+            <><strong class="font-semibold underline decoration-1 underline-offset-4" style="color: var(--text-primary);">{author}</strong>{sep}</>
+          ) : (
+            <>{author}{sep}</>
           );
         })}
       </p>
@@ -146,17 +137,23 @@ const linkEntries = [
       <!-- Expandable BibTeX -->
       <div
         id={`bib-${pub.id}`}
-        class="hidden mt-3 p-3.5 rounded-xl font-mono text-xs relative"
+        class="hidden mt-3 rounded-xl font-mono text-xs overflow-hidden"
         style="background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--border-strong);"
       >
-        <button
-          type="button"
-          class="copy-bib-btn absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md text-xs font-sans font-medium cursor-pointer transition-opacity hover:opacity-85"
-          style="background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-strong);"
+        <div
+          class="flex items-center justify-between px-3.5 py-2 border-b"
+          style="border-color: var(--border);"
         >
-          Copy BibTeX
-        </button>
-        <pre class="m-0 pr-24 overflow-x-auto leading-relaxed"><code>{pub.bibtex}</code></pre>
+          <span class="text-xs font-mono" style="color: var(--text-muted);">BIBTEX</span>
+          <button
+            type="button"
+            class="copy-bib-btn px-2.5 py-1 rounded-md text-xs font-sans font-medium cursor-pointer transition-opacity hover:opacity-85"
+            style="background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-strong);"
+          >
+            Copy BibTeX
+          </button>
+        </div>
+        <pre class="m-0 p-3.5 overflow-x-auto leading-relaxed"><code>{pub.bibtex}</code></pre>
       </div>
     </div>
   </div>

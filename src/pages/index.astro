@@ -102,7 +102,7 @@ const socialLinks = [
               </div>
             )}
             <div class="min-w-0">
-              <div class="font-semibold text-base truncate" style="color: var(--text-primary);">
+              <div class="font-semibold text-base leading-snug" style="color: var(--text-primary);">
                 {profile.name}
                 {profile.chineseName && (
                   <span class="ml-1.5 text-sm font-normal" style="color: var(--text-muted);">
@@ -110,10 +110,10 @@ const socialLinks = [
                   </span>
                 )}
               </div>
-              <div class="text-xs mt-0.5 truncate" style="color: var(--text-secondary);">
+              <div class="text-xs mt-0.5 leading-snug" style="color: var(--text-secondary);">
                 {profile.role}
               </div>
-              <div class="text-xs truncate" style="color: var(--text-muted);">
+              <div class="text-xs leading-snug" style="color: var(--text-muted);">
                 {profile.affiliation} · {profile.location}
               </div>
             </div>
@@ -150,18 +150,18 @@ const socialLinks = [
 
     <!-- ==================== PUBLICATIONS ==================== -->
     <section id="publications" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b" style="border-color: var(--border);">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b" style="border-color: var(--border);">
         <div class="space-y-1">
           <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-tight" style="color: var(--text-primary);">
             Selected Publications
           </h2>
           <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
-            Hover over a paper thumbnail for architectural detail · click BibTeX to copy citation.
+            Hover thumbnails for details · click BibTeX to copy.
           </p>
         </div>
 
         <!-- Category Filters -->
-        <div class="flex flex-wrap items-center gap-1.5 text-xs" id="pub-filter-bar">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs shrink-0" id="pub-filter-bar">
           <button
             type="button"
             data-filter="all"
@@ -333,7 +333,8 @@ const socialLinks = [
       // One-click BibTeX copy
       document.querySelectorAll('.copy-bib-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var codeEl = btn.parentElement ? btn.parentElement.querySelector('code') : null;
+          var drawer = btn.closest('[id^="bib-"]');
+          var codeEl = drawer ? drawer.querySelector('code') : null;
           if (codeEl && navigator.clipboard) {
             navigator.clipboard.writeText(codeEl.textContent.trim()).catch(function () {});
           }

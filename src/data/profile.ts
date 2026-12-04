@@ -114,8 +114,9 @@ export const profile: Profile = {
       detail: 'Core coursework in machine learning, algorithms, and computer systems.',
     },
   ],
+  // TODO: 替换为你的真实奖学金、荣誉或审稿服务
   honors: [
-    'National Scholarship / Academic Excellence Award (TODO: 替换为你的真实荣誉)',
-    'Reviewer / Volunteer for Speech & AI Conferences',
+    'National Scholarship / Academic Excellence Award',
+    'Reviewer & Volunteer for Speech & AI Conferences',
   ],
 };
