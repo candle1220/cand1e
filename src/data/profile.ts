@@ -57,23 +57,43 @@ export const profile: Profile = {
   news: [
     {
       date: '2026.09',
-      content: '🎉 Released HearInContext, an open bilingual ASR benchmark.',
+      content: '🎉 Released HearInContext benchmark (arXiv:2609.18680).',
       link: 'https://arxiv.org/abs/2609.18680',
     },
     {
-      date: '2026.08',
-      content: '🏆 1st Place in ACM MM 2026 AT-ADD Track 2 (96.10% Macro-F1); 🎉 paper accepted to ACM MM 2026.',
+      date: '2026.07',
+      content: '🎉 Hidden-Domain Routing accepted to ACM MM 2026.',
+      link: 'https://doi.org/10.1145/3767308.3836630',
+    },
+    {
+      date: '2026.06',
+      content: '🏆 1st Place in ACM MM 2026 AT-ADD Track 2 (96.10% Macro-F1).',
       link: 'https://at-add.com',
     },
     {
       date: '2026.01',
       content: '🎉 DSTC-Net accepted to IEEE Signal Processing Letters.',
-      link: 'https://arxiv.org/abs/2502.13064',
+      link: 'https://doi.org/10.1109/LSP.2026.3655341',
     },
     {
-      date: '2025.08',
-      content: '🏆 1st Place in Interspeech SpeechWellness (1/188) & ICASSP PROCESS (1/106).',
+      date: '2025.05',
+      content: '🎉 Paper accepted to Interspeech 2025.',
+      link: 'https://www.isca-archive.org/interspeech_2025/gao25e_interspeech.html',
+    },
+    {
+      date: '2025.02',
+      content: '🏆 1st Place (1/188) in Interspeech SpeechWellness Challenge.',
       link: 'https://speechwellness.github.io/',
+    },
+    {
+      date: '2025.01',
+      content: '🎉 Paper accepted to IEEE ICASSP 2025 (Oral).',
+      link: 'https://ieeexplore.ieee.org/document/10887657',
+    },
+    {
+      date: '2024.12',
+      content: '🏆 1st Place (1/106) in ICASSP 2025 PROCESS Challenge.',
+      link: 'https://processchallenge.github.io/',
     },
   ],
   awards: [

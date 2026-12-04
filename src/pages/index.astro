@@ -67,12 +67,12 @@ const socialLinks = [
         </div>
       </div>
 
-      <!-- Right: Sleek Hairline News Feed (5 cols, no heavy box) -->
-      <aside class="md:col-span-5 md:border-l md:pl-7 space-y-3" style="border-color: var(--border);">
+      <!-- Right: Sleek Hairline News Feed (5 cols, decoupled timeline) -->
+      <aside class="md:col-span-5 md:border-l md:pl-7 space-y-2.5" style="border-color: var(--border);">
         <div class="text-xs font-mono uppercase tracking-wider" style="color: var(--text-muted);">
-          Recent News
+          News
         </div>
-        <ul class="space-y-2.5 text-xs leading-relaxed">
+        <ul class="space-y-2 text-xs leading-snug max-h-56 overflow-y-auto pr-1">
           {profile.news.map((item) => (
             <li class="flex gap-3 items-baseline">
               <span class="font-mono shrink-0" style="color: var(--accent);">
