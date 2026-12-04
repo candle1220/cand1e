@@ -1,0 +1,55 @@
+---
+import { profile } from '../data/profile';
+---
+
+<header
+  class="sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-300"
+  style="background: var(--nav-bg); border-color: var(--border);"
+>
+  <div class="max-w-4xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+    <a
+      href="#top"
+      class="flex items-center gap-2.5 text-sm font-semibold tracking-tight transition-opacity hover:opacity-80"
+      style="color: var(--text-primary);"
+    >
+      <span class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+      <span>{profile.name}</span>
+    </a>
+
+    <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm" style="color: var(--text-secondary);">
+      <a href="#about" class="hidden sm:inline hover:opacity-100 transition-colors hover:text-[var(--text-primary)]">About</a>
+      <a href="#publications" class="hover:text-[var(--text-primary)] transition-colors">Publications</a>
+      <a href="#projects" class="hidden sm:inline hover:text-[var(--text-primary)] transition-colors">Projects</a>
+      <a href="#experience" class="hidden md:inline hover:text-[var(--text-primary)] transition-colors">Experience</a>
+
+      {profile.links.cv && (
+        <a
+          href={profile.links.cv}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-2.5 py-1 rounded-full text-xs font-medium transition-opacity hover:opacity-85"
+          style="background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-strong);"
+        >
+          CV ↗
+        </a>
+      )}
+
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle Dark / Warm Light Theme"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors"
+        style="background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border);"
+      >
+        <svg id="icon-sun" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="icon-moon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="theme-toggle-label" class="hidden sm:inline">暖调浅色</span>
+      </button>
+    </nav>
+  </div>
+</header>

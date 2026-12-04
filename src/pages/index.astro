@@ -1,0 +1,350 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import { profile } from '../data/profile';
+import { publications } from '../data/publications';
+import { projects } from '../data/projects';
+
+// 自动收集所有论文分类用于筛选按钮
+const allCategories = Array.from(
+  new Set(publications.flatMap((p) => p.categories))
+);
+
+const socialLinks = [
+  { label: 'Google Scholar', href: profile.links.scholar },
+  { label: 'GitHub', href: profile.links.github },
+  { label: 'ORCID', href: profile.links.orcid },
+  { label: 'X / Twitter', href: profile.links.x },
+  { label: 'Email', href: profile.links.email },
+].filter((item) => Boolean(item.href));
+---
+
+<Layout>
+  <Navbar />
+
+  <main id="top" class="max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-20">
+    <!-- ==================== HERO & ABOUT ==================== -->
+    <section id="about" class="animate-fade-up grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+      <!-- Left Editorial Bio (8 cols) -->
+      <div class="md:col-span-8 space-y-5">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono tracking-wide"
+          style="background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-strong);"
+        >
+          <span class="w-1.5 h-1.5 rounded-full pulse-dot bg-emerald-400"></span>
+          <span>{profile.statusBadge}</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-[40px] font-normal leading-[1.16] tracking-tight" style="color: var(--text-primary);">
+          {profile.headline}
+        </h1>
+
+        <div class="space-y-3 text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
+          {profile.bio.map((paragraph) => (
+            <p set:html={paragraph} />
+          ))}
+        </div>
+
+        <!-- Research Interests Pills -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          {profile.researchInterests.map((interest) => (
+            <span
+              class="px-2.5 py-1 rounded-lg text-xs font-medium"
+              style="background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border);"
+            >
+              {interest}
+            </span>
+          ))}
+        </div>
+
+        <!-- Social & Academic Link Bar -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-sm">
+          {socialLinks.map((link, idx) => (
+            <>
+              <a
+                href={link.href}
+                target={link.href?.startsWith('mailto:') ? undefined : '_blank'}
+                rel={link.href?.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                class="font-medium transition-opacity hover:opacity-75 underline-offset-4 hover:underline"
+                style="color: var(--link);"
+              >
+                {link.label} ↗
+              </a>
+              {idx < socialLinks.length - 1 && (
+                <span style="color: var(--text-muted);">·</span>
+              )}
+            </>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Compact Profile & News Card (4 cols) -->
+      <aside class="md:col-span-4 space-y-4">
+        <div
+          class="rounded-2xl p-5 space-y-4"
+          style="background: var(--surface); border: 1px solid var(--border);"
+        >
+          <div class="flex items-center gap-3.5">
+            {profile.avatar ? (
+              <img
+                src={profile.avatar}
+                alt={profile.name}
+                class="w-14 h-14 rounded-full object-cover border"
+                style="border-color: var(--border-strong);"
+              />
+            ) : (
+              <div
+                class="w-14 h-14 rounded-full shrink-0 flex items-center justify-center text-base font-bold tracking-wider"
+                style="background: linear-gradient(135deg, #2563eb, #6366f1); color: #ffffff;"
+              >
+                {profile.initials}
+              </div>
+            )}
+            <div class="min-w-0">
+              <div class="font-semibold text-base leading-snug" style="color: var(--text-primary);">
+                {profile.name}
+                {profile.chineseName && (
+                  <span class="ml-1.5 text-sm font-normal" style="color: var(--text-muted);">
+                    {profile.chineseName}
+                  </span>
+                )}
+              </div>
+              <div class="text-xs mt-0.5 leading-snug" style="color: var(--text-secondary);">
+                {profile.role}
+              </div>
+              <div class="text-xs leading-snug" style="color: var(--text-muted);">
+                {profile.affiliation} · {profile.location}
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact News Feed -->
+          <div id="news" class="pt-4 space-y-2.5" style="border-top: 1px solid var(--border);">
+            <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider" style="color: var(--text-muted);">
+              <span>Recent News</span>
+              <span>Updates</span>
+            </div>
+            <ul class="space-y-2.5 text-xs leading-relaxed">
+              {profile.news.map((item) => (
+                <li class="flex gap-2.5 items-baseline">
+                  <span class="font-mono shrink-0 font-medium" style="color: var(--accent);">
+                    {item.date}
+                  </span>
+                  <span style="color: var(--text-secondary);">
+                    {item.link ? (
+                      <a href={item.link} target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text-primary);">
+                        {item.content}
+                      </a>
+                    ) : (
+                      item.content
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== PUBLICATIONS ==================== -->
+    <section id="publications" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b" style="border-color: var(--border);">
+        <div class="space-y-1">
+          <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-tight" style="color: var(--text-primary);">
+            Selected Publications
+          </h2>
+          <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+            Hover thumbnails for details · click BibTeX to copy.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs shrink-0" id="pub-filter-bar">
+          <button
+            type="button"
+            data-filter="all"
+            class="pub-filter-btn px-3 py-1.5 rounded-lg font-medium cursor-pointer transition-colors"
+            style="background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-strong);"
+          >
+            All ({publications.length})
+          </button>
+          {allCategories.map((cat) => (
+            <button
+              type="button"
+              data-filter={cat}
+              class="pub-filter-btn px-3 py-1.5 rounded-lg font-medium cursor-pointer transition-colors"
+              style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border);"
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="space-y-4" id="publications-list">
+        {publications.map((pub) => (
+          <PublicationCard pub={pub} />
+        ))}
+      </div>
+    </section>
+
+    <!-- ==================== OPEN-SOURCE PROJECTS ==================== -->
+    <section id="projects" class="space-y-6">
+      <div class="flex items-end justify-between gap-4 pb-3 border-b" style="border-color: var(--border);">
+        <div class="space-y-1">
+          <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-tight" style="color: var(--text-primary);">
+            Projects &amp; Open Source
+          </h2>
+          <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+            Benchmarks, reproducible codebases, and research toolkits.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {projects.map((proj) => (
+          <a
+            href={proj.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="spotlight-card group rounded-2xl p-5 flex flex-col justify-between gap-4 block"
+          >
+            <div class="relative z-10 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-mono font-medium" style="color: var(--accent-text);">
+                  {proj.badge || 'Project'}
+                </span>
+                <span class="font-mono" style="color: var(--text-muted);">{proj.year}</span>
+              </div>
+              <h3 class="text-base font-semibold tracking-tight flex items-center justify-between gap-2" style="color: var(--text-primary);">
+                <span>{proj.name}</span>
+                <span class="transition-transform group-hover:translate-x-1" style="color: var(--accent);">→</span>
+              </h3>
+              <div class="text-xs font-medium" style="color: var(--text-secondary);">{proj.tagline}</div>
+              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
+                {proj.description}
+              </p>
+            </div>
+            <div class="relative z-10 flex flex-wrap gap-1.5 pt-2">
+              {proj.tags.map((tag) => (
+                <span
+                  class="px-2 py-0.5 rounded-md text-xs font-mono"
+                  style="background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border);"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & HONORS ==================== -->
+    <section id="experience" class="grid grid-cols-1 md:grid-cols-12 gap-8">
+      <!-- Education / Experience (7 cols) -->
+      <div class="md:col-span-7 space-y-4">
+        <h2 class="font-serif text-2xl font-normal tracking-tight pb-2 border-b" style="color: var(--text-primary); border-color: var(--border);">
+          Education &amp; Experience
+        </h2>
+        <div class="space-y-4">
+          {profile.education.map((item) => (
+            <div class="rounded-xl p-4 space-y-1" style="background: var(--surface); border: 1px solid var(--border);">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div class="font-semibold text-sm" style="color: var(--text-primary);">{item.role}</div>
+                <span class="font-mono text-xs" style="color: var(--accent);">{item.period}</span>
+              </div>
+              <div class="text-xs font-medium" style="color: var(--text-secondary);">{item.org}</div>
+              {item.detail && (
+                <p class="text-xs leading-relaxed pt-0.5" style="color: var(--text-muted);">{item.detail}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Honors & Service (5 cols) -->
+      <div class="md:col-span-5 space-y-4">
+        <h2 class="font-serif text-2xl font-normal tracking-tight pb-2 border-b" style="color: var(--text-primary); border-color: var(--border);">
+          Honors &amp; Service
+        </h2>
+        <div class="rounded-xl p-4" style="background: var(--surface); border: 1px solid var(--border);">
+          <ul class="space-y-2.5 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+            {profile.honors.map((honor) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--accent);"></span>
+                <span>{honor}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer
+      class="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+      style="border-color: var(--border); color: var(--text-muted);"
+    >
+      <div>© {new Date().getFullYear()} {profile.name}. All rights reserved.</div>
+      <div class="font-mono">Built with Astro &amp; Tailwind CSS</div>
+    </footer>
+  </main>
+
+  <!-- Page-specific lightweight interactions: Publication filters, Abstract/BibTeX drawers, Copy button -->
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Category filter buttons
+      var filterBtns = document.querySelectorAll('.pub-filter-btn');
+      var pubItems = document.querySelectorAll('.pub-item');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.style.background = active ? 'var(--accent-soft)' : 'transparent';
+            b.style.color = active ? 'var(--accent-text)' : 'var(--text-secondary)';
+            b.style.borderColor = active ? 'var(--border-strong)' : 'var(--border)';
+          });
+
+          pubItems.forEach(function (item) {
+            var cats = (item.getAttribute('data-categories') || '').split(',');
+            var visible = selected === 'all' || cats.indexOf(selected) !== -1;
+            item.style.display = visible ? '' : 'none';
+          });
+        });
+      });
+
+      // Expandable Abstract & BibTeX drawers
+      document.querySelectorAll('.toggle-drawer').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-target');
+          var panel = targetId ? document.getElementById(targetId) : null;
+          if (panel) {
+            panel.classList.toggle('hidden');
+          }
+        });
+      });
+
+      // One-click BibTeX copy
+      document.querySelectorAll('.copy-bib-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var drawer = btn.closest('[id^="bib-"]');
+          var codeEl = drawer ? drawer.querySelector('code') : null;
+          if (codeEl && navigator.clipboard) {
+            navigator.clipboard.writeText(codeEl.textContent.trim()).catch(function () {});
+          }
+          var orig = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(function () {
+            btn.textContent = orig;
+          }, 1400);
+        });
+      });
+    });
+  </script>
+</Layout>
