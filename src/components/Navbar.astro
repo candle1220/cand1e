@@ -12,8 +12,12 @@ import { profile } from '../data/profile';
       class="flex items-center gap-2.5 text-sm font-semibold tracking-tight transition-opacity hover:opacity-80"
       style="color: var(--text-primary);"
     >
-      <span class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
-      <span>{profile.name}</span>
+      <img
+        src={profile.avatar}
+        alt={profile.displayName}
+        class="w-6 h-6 rounded-full object-cover ring-1 ring-white/20"
+      />
+      <span>{profile.displayName}</span>
     </a>
 
     <nav class="flex items-center gap-5 text-xs sm:text-sm" style="color: var(--text-secondary);">
@@ -23,18 +27,17 @@ import { profile } from '../data/profile';
       <button
         id="theme-toggle"
         type="button"
-        aria-label="Toggle Dark / Warm Light Theme"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors"
+        aria-label="Toggle theme"
+        class="inline-flex items-center justify-center w-8 h-8 rounded-full cursor-pointer transition-colors hover:border-[var(--border-strong)]"
         style="background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border);"
       >
-        <svg id="icon-sun" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
         </svg>
-        <svg id="icon-moon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
-        <span id="theme-toggle-label" class="hidden sm:inline">暖调浅色</span>
       </button>
     </nav>
   </div>

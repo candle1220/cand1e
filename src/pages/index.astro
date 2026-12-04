@@ -20,31 +20,34 @@ const socialLinks = [
   <Navbar />
 
   <main id="top" class="max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-16">
-    <!-- ==================== MINIMAL HERO & NEWS ==================== -->
+    <!-- ==================== CLEAN HERO & BORDERLESS NEWS ==================== -->
     <section id="about" class="animate-fade-up grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
-      <!-- Left Clean Identity & Bio (7 cols) -->
+      <!-- Left: GitHub Avatar + Cand1e + Crisp Bio (7 cols) -->
       <div class="md:col-span-7 space-y-4">
-        <div class="text-xs font-mono tracking-wide uppercase" style="color: var(--accent);">
-          {profile.affiliation}
+        <div class="flex items-center gap-4">
+          <img
+            src={profile.avatar}
+            alt={profile.displayName}
+            class="w-16 h-16 rounded-2xl object-cover shrink-0 shadow-lg ring-1 ring-white/15"
+          />
+          <div class="space-y-1">
+            <h1 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight leading-none" style="color: var(--text-primary);">
+              {profile.displayName}
+            </h1>
+            <div class="text-xs font-mono tracking-wide" style="color: var(--accent);">
+              {profile.affiliation}
+            </div>
+          </div>
         </div>
 
-        <h1 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight leading-tight" style="color: var(--text-primary);">
-          {profile.name}
-          {profile.chineseName && (
-            <span class="ml-2.5 text-xl sm:text-2xl font-sans font-light" style="color: var(--text-muted);">
-              {profile.chineseName}
-            </span>
-          )}
-        </h1>
+        <p
+          class="text-sm sm:text-[15px] leading-relaxed"
+          style="color: var(--text-secondary);"
+          set:html={profile.bio}
+        />
 
-        <div class="space-y-3 text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
-          {profile.bio.map((paragraph) => (
-            <p set:html={paragraph} />
-          ))}
-        </div>
-
-        <!-- Minimal Academic Links -->
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-sm">
+        <!-- Minimal Links -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-sm">
           {socialLinks.map((link, idx) => (
             <>
               <a
@@ -57,70 +60,59 @@ const socialLinks = [
                 {link.label} ↗
               </a>
               {idx < socialLinks.length - 1 && (
-                <span style="color: var(--text-muted);">·</span>
+                <span class="opacity-40" style="color: var(--text-muted);">·</span>
               )}
             </>
           ))}
         </div>
       </div>
 
-      <!-- Right Compact Recent News (5 cols) -->
-      <aside class="md:col-span-5">
-        <div
-          class="rounded-2xl p-5 space-y-3.5"
-          style="background: var(--surface); border: 1px solid var(--border);"
-        >
-          <div class="flex items-center justify-between text-xs font-mono uppercase tracking-wider" style="color: var(--text-muted);">
-            <span>News</span>
-            <span>2025 – 2026</span>
-          </div>
-          <ul class="space-y-3 text-xs leading-relaxed">
-            {profile.news.map((item) => (
-              <li class="flex gap-3 items-baseline">
-                <span class="font-mono shrink-0 font-medium" style="color: var(--accent);">
-                  {item.date}
-                </span>
-                <span style="color: var(--text-secondary);">
-                  {item.link ? (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="hover:underline underline-offset-4"
-                      style="color: var(--text-primary);"
-                    >
-                      {item.content}
-                    </a>
-                  ) : (
-                    item.content
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
+      <!-- Right: Sleek Hairline News Feed (5 cols, no heavy box) -->
+      <aside class="md:col-span-5 md:border-l md:pl-7 space-y-3" style="border-color: var(--border);">
+        <div class="text-xs font-mono uppercase tracking-wider" style="color: var(--text-muted);">
+          Recent News
         </div>
+        <ul class="space-y-2.5 text-xs leading-relaxed">
+          {profile.news.map((item) => (
+            <li class="flex gap-3 items-baseline">
+              <span class="font-mono shrink-0" style="color: var(--accent);">
+                {item.date}
+              </span>
+              <span style="color: var(--text-secondary);">
+                {item.link ? (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:underline underline-offset-4 transition-colors hover:text-[var(--text-primary)]"
+                    style="color: var(--text-secondary);"
+                  >
+                    {item.content}
+                  </a>
+                ) : (
+                  item.content
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
       </aside>
     </section>
 
     <!-- ==================== PUBLICATIONS ==================== -->
-    <section id="publications" class="space-y-6">
+    <section id="publications" class="space-y-2">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b" style="border-color: var(--border);">
-        <div class="space-y-1">
-          <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-tight" style="color: var(--text-primary);">
-            Publications
-          </h2>
-          <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
-            Hover thumbnails for key results · click BibTeX to copy.
-          </p>
-        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-tight" style="color: var(--text-primary);">
+          Publications
+        </h2>
 
-        <!-- Category Filters -->
+        <!-- Clean Minimal Filter Tabs -->
         <div class="flex flex-wrap items-center gap-1.5 text-xs shrink-0" id="pub-filter-bar">
           <button
             type="button"
             data-filter="all"
-            class="pub-filter-btn px-3 py-1.5 rounded-lg font-medium cursor-pointer transition-colors"
-            style="background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-strong);"
+            class="pub-filter-btn px-2.5 py-1 rounded-md font-medium cursor-pointer transition-colors"
+            style="background: var(--accent-soft); color: var(--accent-text);"
           >
             All ({publications.length})
           </button>
@@ -128,8 +120,8 @@ const socialLinks = [
             <button
               type="button"
               data-filter={cat}
-              class="pub-filter-btn px-3 py-1.5 rounded-lg font-medium cursor-pointer transition-colors"
-              style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border);"
+              class="pub-filter-btn px-2.5 py-1 rounded-md font-medium cursor-pointer transition-colors hover:text-[var(--text-primary)]"
+              style="background: transparent; color: var(--text-muted);"
             >
               {cat}
             </button>
@@ -137,15 +129,15 @@ const socialLinks = [
         </div>
       </div>
 
-      <div class="space-y-4" id="publications-list">
+      <div class="hairline-divide" id="publications-list">
         {publications.map((pub) => (
           <PublicationCard pub={pub} />
         ))}
       </div>
     </section>
 
-    <!-- ==================== COMPETITIONS & AWARDS ==================== -->
-    <section id="awards" class="space-y-6">
+    <!-- ==================== COMPETITIONS & AWARDS (LINKS -> OFFICIAL CHALLENGE HOMEPAGES) ==================== -->
+    <section id="awards" class="space-y-5">
       <div class="pb-3 border-b" style="border-color: var(--border);">
         <h2 class="font-serif text-2xl sm:text-3xl font-normal tracking-tight" style="color: var(--text-primary);">
           Competitions &amp; Awards
@@ -155,63 +147,58 @@ const socialLinks = [
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         {profile.awards.map((award) => (
           <a
-            href={award.link || '#awards'}
-            target={award.link ? '_blank' : undefined}
-            rel={award.link ? 'noopener noreferrer' : undefined}
-            class="spotlight-card group rounded-2xl p-5 flex flex-col justify-between gap-3 block"
+            href={award.homepage}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="spotlight-card group rounded-xl p-4 flex flex-col justify-between gap-3 block"
           >
-            <div class="relative z-10 space-y-2">
-              <div class="flex items-center justify-between gap-2 text-xs">
-                <span
-                  class="px-2 py-0.5 rounded-md font-mono font-semibold"
-                  style="background: var(--badge-amber-bg); color: var(--badge-amber-fg);"
-                >
+            <div class="relative z-10 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                <span style="color: var(--badge-amber-fg);" class="font-semibold">
                   {award.rank}
                 </span>
-                <span class="font-mono" style="color: var(--text-muted);">{award.year}</span>
+                <span style="color: var(--text-muted);">{award.venue}</span>
               </div>
-              <h3 class="text-sm sm:text-[15px] font-semibold leading-snug" style="color: var(--text-primary);">
+              <h3 class="text-sm font-semibold leading-snug transition-colors group-hover:text-[var(--accent)]" style="color: var(--text-primary);">
                 {award.title}
               </h3>
-              <div class="text-xs font-mono" style="color: var(--accent-text);">
-                {award.venue} · {award.metric}
-              </div>
               <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
-                {award.detail}
+                {award.summary}
               </p>
+            </div>
+            <div class="relative z-10 flex items-center justify-between pt-1 text-xs font-mono" style="color: var(--accent-text);">
+              <span>{award.metric}</span>
+              <span class="transition-transform group-hover:translate-x-0.5">Website ↗</span>
             </div>
           </a>
         ))}
       </div>
     </section>
 
-    <!-- ==================== BACKGROUND ==================== -->
-    <section id="background" class="space-y-4">
-      <h2 class="font-serif text-2xl font-normal tracking-tight pb-2 border-b" style="color: var(--text-primary); border-color: var(--border);">
+    <!-- ==================== SLIM BACKGROUND TIMELINE ==================== -->
+    <section id="background" class="space-y-2">
+      <h2 class="font-serif text-2xl font-normal tracking-tight pb-3 border-b" style="color: var(--text-primary); border-color: var(--border);">
         Background
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <ul class="hairline-divide text-sm">
         {profile.background.map((item) => (
-          <div class="rounded-xl p-4 space-y-1" style="background: var(--surface); border: 1px solid var(--border);">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <div class="font-semibold text-sm" style="color: var(--text-primary);">{item.org}</div>
-              <span class="font-mono text-xs" style="color: var(--accent);">{item.period}</span>
+          <li class="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+            <div class="flex flex-wrap items-baseline gap-x-2.5">
+              <span class="font-medium" style="color: var(--text-primary);">{item.org}</span>
+              <span class="text-xs sm:text-sm" style="color: var(--text-secondary);">{item.role}</span>
             </div>
-            <div class="text-xs font-medium" style="color: var(--text-secondary);">{item.role}</div>
-            {item.detail && (
-              <p class="text-xs leading-relaxed pt-0.5" style="color: var(--text-muted);">{item.detail}</p>
-            )}
-          </div>
+            <span class="font-mono text-xs shrink-0" style="color: var(--text-muted);">{item.period}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
 
     <!-- ==================== FOOTER ==================== -->
     <footer
-      class="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+      class="pt-6 border-t flex items-center justify-between text-xs"
       style="border-color: var(--border); color: var(--text-muted);"
     >
-      <div>© {new Date().getFullYear()} {profile.name}</div>
+      <div>© {new Date().getFullYear()} {profile.displayName}</div>
       <div class="font-mono">cand1e.com</div>
     </footer>
   </main>
@@ -228,8 +215,7 @@ const socialLinks = [
           filterBtns.forEach(function (b) {
             var active = b === btn;
             b.style.background = active ? 'var(--accent-soft)' : 'transparent';
-            b.style.color = active ? 'var(--accent-text)' : 'var(--text-secondary)';
-            b.style.borderColor = active ? 'var(--border-strong)' : 'var(--border)';
+            b.style.color = active ? 'var(--accent-text)' : 'var(--text-muted)';
           });
 
           pubItems.forEach(function (item) {

@@ -153,6 +153,10 @@ html:not(.dark) .hero-grid {
 }
 
 /* Subtle section fade-in */
+.hairline-divide > * + * {
+  border-top: 1px solid var(--border);
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
