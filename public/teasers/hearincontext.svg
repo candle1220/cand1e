@@ -1,49 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" fill="none">
   <defs>
     <radialGradient id="hic-bg" cx="50%" cy="50%" r="72%">
-      <stop offset="0%" stop-color="#10253a" stop-opacity="0.9"/>
+      <stop offset="0%" stop-color="#0f2338" stop-opacity="0.9"/>
       <stop offset="100%" stop-color="#0a0f1d" stop-opacity="1"/>
     </radialGradient>
-    <radialGradient id="hic-left" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+    <radialGradient id="hic-left" cx="45%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
     </radialGradient>
-    <radialGradient id="hic-right" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.20"/>
+    <radialGradient id="hic-right" cx="55%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.19"/>
       <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.02"/>
     </radialGradient>
-    <linearGradient id="hic-wave" x1="88" y1="112.5" x2="312" y2="112.5" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
-      <stop offset="32%" stop-color="#7dd3fc" stop-opacity="0.92"/>
-      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="1"/>
-      <stop offset="68%" stop-color="#fcd34d" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.35"/>
+    <radialGradient id="hic-lens" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hic-audio" x1="175" y1="112.5" x2="225" y2="112.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#fde68a"/>
     </linearGradient>
   </defs>
 
   <rect width="400" height="225" fill="url(#hic-bg)"/>
 
-  <!-- Two clean overlapping implicit context rings -->
-  <circle cx="152" cy="112.5" r="74" fill="url(#hic-left)" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.82"/>
-  <circle cx="248" cy="112.5" r="74" fill="url(#hic-right)" stroke="#fbbf24" stroke-width="3" stroke-opacity="0.82"/>
+  <!-- Two overlapping implicit context fields (Context A: Cyan, Context B: Amber) -->
+  <circle cx="158" cy="112.5" r="74" fill="url(#hic-left)" stroke="#38bdf8" stroke-width="2.8" stroke-opacity="0.82"/>
+  <circle cx="242" cy="112.5" r="74" fill="url(#hic-right)" stroke="#fbbf24" stroke-width="2.8" stroke-opacity="0.82"/>
 
-  <!-- Delicate inner orbital echo rings -->
-  <circle cx="152" cy="112.5" r="50" stroke="#7dd3fc" stroke-width="1.4" stroke-opacity="0.22" stroke-dasharray="3 5"/>
-  <circle cx="248" cy="112.5" r="50" stroke="#fcd34d" stroke-width="1.4" stroke-opacity="0.22" stroke-dasharray="3 5"/>
+  <!-- Subtle inner orbital context rings -->
+  <circle cx="158" cy="112.5" r="52" stroke="#7dd3fc" stroke-width="1.2" stroke-opacity="0.18" stroke-dasharray="3 5"/>
+  <circle cx="242" cy="112.5" r="52" stroke="#fcd34d" stroke-width="1.2" stroke-opacity="0.18" stroke-dasharray="3 5"/>
 
-  <!-- Subtle intersection points where both contexts meet -->
-  <circle cx="200" cy="56.3" r="3" fill="#e0f2fe" opacity="0.65"/>
-  <circle cx="200" cy="168.7" r="3" fill="#e0f2fe" opacity="0.65"/>
+  <!-- Soft luminous glow inside the shared intersection lens -->
+  <ellipse cx="200" cy="112.5" rx="26" ry="52" fill="url(#hic-lens)"/>
 
-  <!-- Graceful continuous speech wave passing cleanly through the shared context lens -->
+  <!-- Delicate dashed tethers: identical audio disambiguated into two distinct meanings -->
+  <line x1="122" y1="112.5" x2="167" y2="112.5" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round" opacity="0.6"/>
+  <line x1="233" y1="112.5" x2="278" y2="112.5" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Shared identical speech waveform packet strictly inside the intersection -->
+  <line x1="174" y1="112.5" x2="226" y2="112.5" stroke="#e0f2fe" stroke-width="1" opacity="0.22"/>
   <path
-    d="M 92 112.5 C 118 112.5, 126 84, 146 84 C 166 84, 178 112.5, 200 112.5 C 222 112.5, 234 141, 254 141 C 274 141, 282 112.5, 308 112.5"
-    stroke="url(#hic-wave)"
-    stroke-width="3.2"
+    d="M 175 112.5 C 178 112.5, 179 99, 182.5 99 C 186 99, 187.5 133, 191 133 C 195 133, 196.5 82, 200 82 C 203.5 82, 205 133, 209 133 C 212.5 133, 214 99, 217.5 99 C 221 99, 222 112.5, 225 112.5"
+    stroke="url(#hic-audio)"
+    stroke-width="2.8"
     stroke-linecap="round"
+    stroke-linejoin="round"
   />
 
-  <!-- Crisp signature dark-cored focal node at the center of intersection -->
-  <circle cx="200" cy="112.5" r="8" fill="#0b1326" stroke="#e0f2fe" stroke-width="3.2"/>
-  <circle cx="200" cy="112.5" r="2.8" fill="#7dd3fc"/>
+  <!-- Left Context Disambiguated Interpretation Node (e.g. flour) -->
+  <circle cx="118" cy="112.5" r="7.5" fill="#0b1326" stroke="#38bdf8" stroke-width="2.8"/>
+  <circle cx="118" cy="112.5" r="2.6" fill="#7dd3fc"/>
+
+  <!-- Right Context Disambiguated Interpretation Node (e.g. flower) -->
+  <circle cx="282" cy="112.5" r="7.5" fill="#0b1326" stroke="#fbbf24" stroke-width="2.8"/>
+  <circle cx="282" cy="112.5" r="2.6" fill="#fde68a"/>
 </svg>

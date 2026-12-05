@@ -1,33 +1,91 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" fill="none">
   <defs>
-    <radialGradient id="sw-bg" cx="50%" cy="50%" r="72%">
-      <stop offset="0%" stop-color="#064e3b" stop-opacity="0.65"/>
+    <radialGradient id="sw-bg" cx="56%" cy="56%" r="72%">
+      <stop offset="0%" stop-color="#064e3b" stop-opacity="0.68"/>
       <stop offset="100%" stop-color="#0a0f1d" stop-opacity="1"/>
     </radialGradient>
-    <linearGradient id="sw-wave" x1="44" y1="112" x2="210" y2="112" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#34d399"/>
+    <linearGradient id="sw-acoustic" x1="86" y1="112.5" x2="348" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="sw-semantic" x1="132" y1="142" x2="348" y2="112.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="sw-llm" x1="132" y1="142" x2="348" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="60%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
     </linearGradient>
   </defs>
 
   <rect width="400" height="225" fill="url(#sw-bg)"/>
 
-  <!-- Left: Clean bold spontaneous speech wave -->
-  <path d="M 46 112.5 C 66 112.5, 74 62, 96 62 C 118 62, 126 163, 148 163 C 170 163, 178 112.5, 204 112.5" stroke="url(#sw-wave)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Left: Spontaneous Speech Input Signal -->
+  <path
+    d="M 42 112.5 C 47 112.5, 49 98, 53 98 C 57 98, 59 130, 63 130 C 67 130, 69 90, 73 90 C 77 90, 79 124, 83 124 C 86 124, 88 112.5, 93 112.5"
+    stroke="#5eead4"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
 
-  <!-- Bridge into LLM semantic graph -->
-  <g stroke="#34d399" stroke-width="3.2" stroke-linecap="round" opacity="0.8">
-    <line x1="204" y1="112.5" x2="268" y2="64"/>
-    <line x1="204" y1="112.5" x2="268" y2="161"/>
-    <line x1="268" y1="64" x2="268" y2="161" opacity="0.45"/>
-    <line x1="268" y1="64" x2="342" y2="112.5"/>
-    <line x1="268" y1="161" x2="342" y2="112.5"/>
-  </g>
+  <!-- Branch 1 (Top): Direct Acoustic Model Path (Wav2Vec2 / HuBERT / Whisper) -->
+  <path
+    d="M 93 112.5 C 122 112.5, 134 56, 174 56 L 284 56 C 314 56, 326 112.5, 348 112.5"
+    stroke="url(#sw-acoustic)"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    opacity="0.78"
+  />
 
-  <!-- Crisp constellation nodes -->
-  <circle cx="204" cy="112.5" r="9" fill="#0b1326" stroke="#5eead4" stroke-width="4"/>
-  <circle cx="268" cy="64" r="10" fill="#0b1326" stroke="#34d399" stroke-width="4"/>
-  <circle cx="268" cy="161" r="10" fill="#0b1326" stroke="#38bdf8" stroke-width="4"/>
-  <circle cx="342" cy="112.5" r="12" fill="#0b1326" stroke="#ecfdf5" stroke-width="4"/>
-  <circle cx="342" cy="112.5" r="4.5" fill="#34d399"/>
+  <!-- ASR Trunk: Speech -> Transcript -->
+  <path
+    d="M 93 112.5 C 110 112.5, 114 142, 132 142"
+    stroke="#5eead4"
+    stroke-width="2.8"
+    stroke-linecap="round"
+  />
+
+  <!-- Branch 2 (Middle): Semantic Embedding Path (BERT / RoBERTa) -->
+  <path
+    d="M 132 142 C 154 142, 158 112.5, 184 112.5 L 284 112.5 C 314 112.5, 326 112.5, 348 112.5"
+    stroke="url(#sw-semantic)"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    opacity="0.82"
+  />
+
+  <!-- Branch 3 (Bottom · Emphasized Voting Weight): DeepSeek-R1 5 Interpretable Clinical Indicators -->
+  <path
+    d="M 132 142 C 154 142, 158 168, 182 168 L 288 168 C 316 168, 328 112.5, 348 112.5"
+    stroke="url(#sw-llm)"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+
+  <!-- ASR Transcription Pivot Node -->
+  <circle cx="132" cy="142" r="6.5" fill="#0b1326" stroke="#5eead4" stroke-width="2.8"/>
+
+  <!-- Acoustic & Semantic Embedding Nodes -->
+  <circle cx="228" cy="56" r="6" fill="#0b1326" stroke="#2dd4bf" stroke-width="2.6"/>
+  <circle cx="228" cy="112.5" r="6" fill="#0b1326" stroke="#38bdf8" stroke-width="2.6"/>
+
+  <!-- DeepSeek-R1 5 Interpretable Suicide Risk Indicators (Figure 2: 0, 1, 1, 0, 1) -->
+  <!-- Indicator 1 (0): hollow muted -->
+  <circle cx="186" cy="168" r="5.5" fill="#0b1326" stroke="#34d399" stroke-width="2.2" stroke-opacity="0.5"/>
+  <!-- Indicator 2 (1): active glowing evidence -->
+  <circle cx="209" cy="168" r="6.5" fill="#0b1326" stroke="#ecfdf5" stroke-width="2.4"/>
+  <circle cx="209" cy="168" r="3.4" fill="#34d399"/>
+  <!-- Indicator 3 (1): active glowing evidence -->
+  <circle cx="232" cy="168" r="6.5" fill="#0b1326" stroke="#ecfdf5" stroke-width="2.4"/>
+  <circle cx="232" cy="168" r="3.4" fill="#34d399"/>
+  <!-- Indicator 4 (0): hollow muted -->
+  <circle cx="255" cy="168" r="5.5" fill="#0b1326" stroke="#34d399" stroke-width="2.2" stroke-opacity="0.5"/>
+  <!-- Indicator 5 (1): active glowing evidence -->
+  <circle cx="278" cy="168" r="6.5" fill="#0b1326" stroke="#ecfdf5" stroke-width="2.4"/>
+  <circle cx="278" cy="168" r="3.4" fill="#34d399"/>
+
+  <!-- Weighted Voting Ensemble Output Core -->
+  <circle cx="348" cy="112.5" r="11.5" fill="#0b1326" stroke="#ecfdf5" stroke-width="3.6"/>
+  <circle cx="348" cy="112.5" r="4.2" fill="#34d399"/>
 </svg>
