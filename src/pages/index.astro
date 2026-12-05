@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import PublicationCard from '../components/PublicationCard.astro';
+import EyeOfTheUniverse from '../components/EyeOfTheUniverse.astro';
 import { profile } from '../data/profile';
 import { publications } from '../data/publications';
 
@@ -211,10 +212,41 @@ const socialLinks = [
 
     <!-- ==================== FOOTER ==================== -->
     <footer
-      class="pt-6 border-t flex items-center justify-between text-xs"
+      class="pt-6 border-t flex items-center justify-between gap-4 text-xs"
       style="border-color: var(--border); color: var(--text-muted);"
     >
       <div>© {new Date().getFullYear()} {profile.displayName}</div>
+
+      <!-- Subtle Outer Wilds Signature: Eye of the Universe + Canonical Nomai Coordinates -->
+      <div
+        class="group inline-flex items-center gap-2.5 opacity-55 hover:opacity-100 transition-all duration-300 cursor-default"
+        title="The universe is, and we are."
+      >
+        <EyeOfTheUniverse
+          class="w-7 h-[22px] transition-colors duration-300 group-hover:text-[var(--accent)]"
+        />
+        <span class="opacity-35 select-none">·</span>
+        <svg
+          viewBox="0 0 3.75 1.366"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-11 h-4 transition-colors duration-300 group-hover:text-[var(--accent)]"
+          aria-hidden="true"
+        >
+          <g stroke="currentColor" stroke-width="0.11" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="translate(0.125, 0.25)">
+              <path d="M0.75,0 L0,0.433 L0.25,0.866" />
+            </g>
+            <g transform="translate(1.225, 0.25)">
+              <path d="M0.25,0.866 L0.75,0 L0.25,0 L0.75,0.866" />
+            </g>
+            <g transform="translate(2.475, 0.25)">
+              <path d="M0.25,0.866 L0,0.433 L0.25,0 L0.75,0.866 L1,0.433 L0.75,0" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
       <div class="font-mono">cand1e.com</div>
     </footer>
   </main>

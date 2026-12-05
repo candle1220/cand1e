@@ -32,6 +32,7 @@
   --nav-bg: rgba(246, 243, 236, 0.82);
   --glow-a: rgba(180, 83, 60, 0.14);
   --glow-b: rgba(37, 99, 235, 0.06);
+  --glow-ember: rgba(217, 119, 6, 0.08);
 }
 
 html.dark {
@@ -58,6 +59,7 @@ html.dark {
   --nav-bg: rgba(10, 13, 20, 0.78);
   --glow-a: rgba(59, 130, 246, 0.22);
   --glow-b: rgba(99, 102, 241, 0.12);
+  --glow-ember: rgba(245, 158, 11, 0.07);
 }
 
 @layer base {
@@ -81,17 +83,30 @@ html.dark {
   }
 }
 
-/* Subtle tech grid backdrop (dark mode only) */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 100%);
+/* Outer Wilds Deep-Space Orbital Canvas & Eye Watermark */
+.cosmic-orbits {
+  color: #93c5fd;
+  opacity: 0.9;
 }
 
-html:not(.dark) .hero-grid {
+.cosmic-eye {
+  color: #93c5fd;
+  opacity: 0.075;
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 48%, #000 45%, transparent 100%);
+}
+
+html:not(.dark) .cosmic-orbits {
+  color: #78716c;
+  opacity: 0.65;
+}
+
+html:not(.dark) .cosmic-stars {
   opacity: 0;
+}
+
+html:not(.dark) .cosmic-eye {
+  color: #b4533c;
+  opacity: 0.065;
 }
 
 /* Restrained mouse-tracking spotlight cards */

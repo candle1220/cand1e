@@ -1,0 +1,95 @@
+---
+import EyeOfTheUniverse from './EyeOfTheUniverse.astro';
+---
+
+<!-- Outer Wilds Deep-Space Orbital Canvas & Ethereal Eye Engraving -->
+<div
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-x-0 top-0 h-[620px] -z-10 overflow-hidden select-none"
+>
+  <!-- Ambient Nebulae: Cool Nomai Cosmos (Right) + Faint Campfire Ember (Left) -->
+  <div
+    class="absolute -top-36 right-[-6%] w-[560px] h-[460px] rounded-full blur-[95px]"
+    style="background: radial-gradient(circle, var(--glow-a), var(--glow-b) 55%, transparent 72%);"
+  ></div>
+  <div
+    class="absolute -top-24 left-[-12%] w-[440px] h-[360px] rounded-full blur-[105px]"
+    style="background: radial-gradient(circle, var(--glow-ember), var(--glow-b) 55%, transparent 74%);"
+  ></div>
+
+  <!-- Celestial Orbital Arcs & Sparse Micro-Starlight -->
+  <svg
+    viewBox="0 0 1440 620"
+    preserveAspectRatio="xMidYMin slice"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class="cosmic-orbits absolute inset-0 w-full h-full transition-opacity duration-500"
+  >
+    <defs>
+      <linearGradient id="cosmos-fade" x1="0" y1="0" x2="0" y2="620" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="white" stop-opacity="1"/>
+        <stop offset="58%" stop-color="white" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="white" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="cosmos-mask">
+        <rect width="1440" height="620" fill="url(#cosmos-fade)"/>
+      </mask>
+    </defs>
+
+    <g mask="url(#cosmos-mask)">
+      <!-- Concentric Solar System Orbital Hairlines anchored around upper-right Eye focus (1185, 165) -->
+      <circle cx="1185" cy="165" r="142" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.14"/>
+      <circle cx="1185" cy="165" r="248" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.11" stroke-dasharray="3 6"/>
+      <circle cx="1185" cy="165" r="385" stroke="currentColor" stroke-width="0.75" stroke-opacity="0.09"/>
+      <circle cx="1185" cy="165" r="555" stroke="currentColor" stroke-width="0.75" stroke-opacity="0.07" stroke-dasharray="2 8"/>
+      <circle cx="1185" cy="165" r="760" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.05"/>
+
+      <!-- Delicate Orbital Bodies along the arcs -->
+      <!-- Brittle / Giant's Deep cool cyan dot on r=248 -->
+      <circle cx="964" cy="279" r="2.2" fill="#60a5fa" opacity="0.55"/>
+      <circle cx="964" cy="279" r="5.5" stroke="#60a5fa" stroke-width="0.6" opacity="0.25"/>
+      <!-- Timber Hearth / Campfire warm amber dot on r=385 -->
+      <circle cx="841" cy="340" r="2" fill="#f59e0b" opacity="0.52"/>
+      <!-- Quantum Moon pale silver dot on r=555 -->
+      <circle cx="662" cy="352" r="1.7" fill="#e2e8f0" opacity="0.42"/>
+      <circle cx="662" cy="352" r="4.5" stroke="#e2e8f0" stroke-width="0.5" opacity="0.18"/>
+      <!-- Outer Probe dot on r=142 -->
+      <circle cx="1076" cy="74" r="1.6" fill="#93c5fd" opacity="0.5"/>
+
+      <!-- Sparse Restrained Deep-Space Micro-Stars -->
+      <g class="cosmic-stars">
+        <circle cx="88" cy="64" r="1.1" fill="#e2e8f0" opacity="0.42"/>
+        <circle cx="146" cy="148" r="0.85" fill="#93c5fd" opacity="0.34"/>
+        <circle cx="218" cy="88" r="1.3" fill="#f8fafc" opacity="0.48"/>
+        <circle cx="290" cy="42" r="0.8" fill="#fde68a" opacity="0.32"/>
+        <circle cx="348" cy="192" r="0.9" fill="#e2e8f0" opacity="0.22"/>
+        <circle cx="112" cy="274" r="1.0" fill="#cbd5e1" opacity="0.26"/>
+        <circle cx="195" cy="346" r="0.85" fill="#93c5fd" opacity="0.24"/>
+        <circle cx="64" cy="396" r="1.15" fill="#f8fafc" opacity="0.22"/>
+        <circle cx="430" cy="72" r="0.95" fill="#e2e8f0" opacity="0.3"/>
+        <circle cx="518" cy="36" r="1.1" fill="#93c5fd" opacity="0.36"/>
+        <circle cx="614" cy="84" r="0.8" fill="#e2e8f0" opacity="0.24"/>
+        <circle cx="712" cy="48" r="1.2" fill="#f8fafc" opacity="0.38"/>
+        <circle cx="798" cy="108" r="0.85" fill="#fde68a" opacity="0.28"/>
+        <circle cx="892" cy="52" r="1.0" fill="#93c5fd" opacity="0.36"/>
+        <circle cx="984" cy="96" r="0.8" fill="#e2e8f0" opacity="0.26"/>
+        <circle cx="1046" cy="34" r="1.25" fill="#f8fafc" opacity="0.45"/>
+        <circle cx="1296" cy="48" r="1.1" fill="#93c5fd" opacity="0.4"/>
+        <circle cx="1364" cy="118" r="0.9" fill="#e2e8f0" opacity="0.36"/>
+        <circle cx="1398" cy="242" r="1.2" fill="#fde68a" opacity="0.3"/>
+        <circle cx="1312" cy="316" r="0.85" fill="#93c5fd" opacity="0.28"/>
+        <circle cx="1248" cy="398" r="1.0" fill="#e2e8f0" opacity="0.2"/>
+        <circle cx="1376" cy="412" r="0.8" fill="#cbd5e1" opacity="0.18"/>
+        <circle cx="272" cy="458" r="0.85" fill="#93c5fd" opacity="0.16"/>
+        <circle cx="1116" cy="436" r="0.9" fill="#e2e8f0" opacity="0.18"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Ethereal Monumental Eye of the Universe Silhouette in Upper-Right Deep Space -->
+  <div
+    class="cosmic-eye absolute -top-6 right-[-72px] sm:right-[-16px] lg:right-[3%] w-[300px] sm:w-[390px] transition-opacity duration-500"
+  >
+    <EyeOfTheUniverse class="w-full h-auto" />
+  </div>
+</div>

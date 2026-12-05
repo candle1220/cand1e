@@ -9,6 +9,7 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/global.css';
 import { profile } from '../data/profile';
+import CosmicBackdrop from '../components/CosmicBackdrop.astro';
 
 interface Props {
   title?: string;
@@ -50,21 +51,8 @@ const {
     </script>
   </head>
   <body class="min-h-screen font-sans antialiased relative overflow-x-hidden">
-    <!-- Subtle Atmospheric Top Glow -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none fixed inset-x-0 top-0 h-[520px] -z-10 overflow-hidden"
-    >
-      <div class="hero-grid absolute inset-0 transition-opacity duration-300"></div>
-      <div
-        class="absolute -top-36 right-[-8%] w-[520px] h-[420px] rounded-full blur-[90px]"
-        style="background: radial-gradient(circle, var(--glow-a), var(--glow-b) 55%, transparent 72%);"
-      ></div>
-      <div
-        class="absolute -top-24 left-[-12%] w-[420px] h-[360px] rounded-full blur-[100px]"
-        style="background: radial-gradient(circle, var(--glow-b), transparent 70%);"
-      ></div>
-    </div>
+    <!-- Outer Wilds Deep-Space Orbital Canvas & Eye of the Universe Engraving -->
+    <CosmicBackdrop />
 
     <slot />
 
