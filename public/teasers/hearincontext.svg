@@ -1,60 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" fill="none">
   <defs>
-    <radialGradient id="hic-bg" cx="55%" cy="48%" r="72%">
-      <stop offset="0%" stop-color="#112942" stop-opacity="0.82"/>
+    <radialGradient id="hic-bg" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#10253a" stop-opacity="0.9"/>
       <stop offset="100%" stop-color="#0a0f1d" stop-opacity="1"/>
     </radialGradient>
-    <linearGradient id="hic-main" x1="48" y1="112.5" x2="344" y2="74" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.65"/>
-      <stop offset="48%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#e0f2fe"/>
-    </linearGradient>
-    <linearGradient id="hic-ctx" x1="64" y1="42" x2="320" y2="74" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.08"/>
-      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85"/>
-    </linearGradient>
-    <linearGradient id="hic-ghost" x1="184" y1="112.5" x2="344" y2="152" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.18"/>
+    <radialGradient id="hic-left" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+    </radialGradient>
+    <radialGradient id="hic-right" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.02"/>
+    </radialGradient>
+    <linearGradient id="hic-wave" x1="88" y1="112.5" x2="312" y2="112.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="32%" stop-color="#7dd3fc" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="1"/>
+      <stop offset="68%" stop-color="#fcd34d" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.35"/>
     </linearGradient>
   </defs>
 
   <rect width="400" height="225" fill="url(#hic-bg)"/>
 
-  <!-- Subtle unspoken implicit context streamlines flowing gently from upper/lower field -->
-  <path d="M 64 44 C 148 44, 186 74, 248 74 L 344 74" stroke="url(#hic-ctx)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round"/>
-  <path d="M 88 182 C 142 182, 162 146, 188 112.5" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round" opacity="0.28"/>
+  <!-- Two clean overlapping implicit context rings -->
+  <circle cx="152" cy="112.5" r="74" fill="url(#hic-left)" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.82"/>
+  <circle cx="248" cy="112.5" r="74" fill="url(#hic-right)" stroke="#fbbf24" stroke-width="3" stroke-opacity="0.82"/>
 
-  <!-- Left incoming speech pulse bars (clean horizontal cadence) -->
-  <g stroke="#bae6fd" stroke-width="4.2" stroke-linecap="round">
-    <line x1="56" y1="103" x2="56" y2="122" opacity="0.55"/>
-    <line x1="72" y1="91" x2="72" y2="134" opacity="0.8"/>
-    <line x1="88" y1="81" x2="88" y2="144"/>
-    <line x1="104" y1="93" x2="104" y2="132" opacity="0.8"/>
-    <line x1="120" y1="104" x2="120" y2="121" opacity="0.55"/>
-  </g>
+  <!-- Delicate inner orbital echo rings -->
+  <circle cx="152" cy="112.5" r="50" stroke="#7dd3fc" stroke-width="1.4" stroke-opacity="0.22" stroke-dasharray="3 5"/>
+  <circle cx="248" cy="112.5" r="50" stroke="#fcd34d" stroke-width="1.4" stroke-opacity="0.22" stroke-dasharray="3 5"/>
 
-  <!-- Connecting signal line into ambiguity pivot -->
-  <line x1="134" y1="112.5" x2="188" y2="112.5" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <!-- Subtle intersection points where both contexts meet -->
+  <circle cx="200" cy="56.3" r="3" fill="#e0f2fe" opacity="0.65"/>
+  <circle cx="200" cy="168.7" r="3" fill="#e0f2fe" opacity="0.65"/>
 
-  <!-- Suppressed homophone candidate branch (muted dashed ghost path) -->
-  <path d="M 188 112.5 C 234 112.5, 250 152, 298 152 L 344 152" stroke="url(#hic-ghost)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <!-- Graceful continuous speech wave passing cleanly through the shared context lens -->
+  <path
+    d="M 92 112.5 C 118 112.5, 126 84, 146 84 C 166 84, 178 112.5, 200 112.5 C 222 112.5, 234 141, 254 141 C 274 141, 282 112.5, 308 112.5"
+    stroke="url(#hic-wave)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
 
-  <!-- Context-resolved active speech recognition branch (bright luminous path) -->
-  <path d="M 188 112.5 C 234 112.5, 250 74, 298 74 L 344 74" stroke="url(#hic-main)" stroke-width="4.5" stroke-linecap="round"/>
-
-  <!-- Central Ambiguity Pivot Node -->
-  <circle cx="188" cy="112.5" r="8.5" fill="#0b1326" stroke="#7dd3fc" stroke-width="3.8"/>
-  <circle cx="188" cy="112.5" r="3" fill="#e0f2fe"/>
-
-  <!-- Context Cue Node on Upper Stream -->
-  <circle cx="136" cy="48" r="5" fill="#0b1326" stroke="#fbbf24" stroke-width="3" opacity="0.85"/>
-
-  <!-- Suppressed Candidate Endpoint -->
-  <circle cx="344" cy="152" r="7.5" fill="#0b1326" stroke="#64748b" stroke-width="3" opacity="0.55"/>
-
-  <!-- Resolved Target Output Core -->
-  <circle cx="344" cy="74" r="11" fill="#0b1326" stroke="#e0f2fe" stroke-width="3.8"/>
-  <circle cx="344" cy="74" r="4.2" fill="#38bdf8"/>
+  <!-- Crisp signature dark-cored focal node at the center of intersection -->
+  <circle cx="200" cy="112.5" r="8" fill="#0b1326" stroke="#e0f2fe" stroke-width="3.2"/>
+  <circle cx="200" cy="112.5" r="2.8" fill="#7dd3fc"/>
 </svg>
