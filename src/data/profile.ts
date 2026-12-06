@@ -46,7 +46,7 @@ export const profile: Profile = {
   avatar: '/avatar.jpg',
   affiliation: 'OPPO AI Center · Speech Recognition & Interaction',
   bio: 'Researcher at <strong>OPPO AI Center</strong> (M.S. in CS, Sichuan University; previously interned at <strong>Shanghai AI Laboratory</strong>). Focused on <strong>speech recognition</strong> and <strong>spoken interaction</strong>.',
-  siteTitle: 'Cand1e — Speech Recognition & Interaction',
+  siteTitle: 'Cand1e',
   siteDescription:
     'Academic homepage of Cand1e — focused on speech recognition and spoken interaction.',
   links: {
