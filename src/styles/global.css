@@ -109,6 +109,27 @@ html:not(.dark) .cosmic-eye {
   opacity: 0.085;
 }
 
+/* Top Navbar Centered Outer Wilds Ventures Glowing Emblem */
+.ow-nav-emblem {
+  color: #bae6fd;
+  filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.45)) drop-shadow(0 0 2px rgba(186, 230, 253, 0.35));
+}
+
+.ow-nav-emblem:hover {
+  color: #f0f9ff;
+  filter: drop-shadow(0 0 12px rgba(96, 165, 250, 0.72)) drop-shadow(0 0 3px rgba(240, 249, 255, 0.55));
+}
+
+html:not(.dark) .ow-nav-emblem {
+  color: #9a3412;
+  filter: drop-shadow(0 0 6px rgba(180, 83, 60, 0.22));
+}
+
+html:not(.dark) .ow-nav-emblem:hover {
+  color: #7c2d12;
+  filter: drop-shadow(0 0 10px rgba(180, 83, 60, 0.38));
+}
+
 /* Restrained mouse-tracking spotlight cards */
 .spotlight-card {
   position: relative;

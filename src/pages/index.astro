@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import PublicationCard from '../components/PublicationCard.astro';
-import OuterWildsVentures from '../components/OuterWildsVentures.astro';
 import { profile } from '../data/profile';
 import { publications } from '../data/publications';
 
@@ -212,20 +211,10 @@ const socialLinks = [
 
     <!-- ==================== FOOTER ==================== -->
     <footer
-      class="pt-7 pb-2 border-t flex items-center justify-between gap-4 text-xs"
+      class="pt-6 border-t flex items-center justify-between gap-4 text-xs"
       style="border-color: var(--border); color: var(--text-muted);"
     >
       <div>© {new Date().getFullYear()} {profile.displayName}</div>
-
-      <!-- Outer Wilds Ventures Emblem (Styled in Restrained Line-Art + Campfire Amber Accent) -->
-      <div
-        class="group inline-flex items-center justify-center transition-all duration-300 opacity-85 hover:opacity-100 hover:-translate-y-0.5 cursor-default"
-        style="color: var(--accent-text); filter: drop-shadow(0 0 10px var(--accent-soft));"
-        title="Outer Wilds Ventures · Be curious on your journey."
-      >
-        <OuterWildsVentures class="w-12 h-10 transition-colors duration-300 group-hover:text-[var(--text-primary)]" />
-      </div>
-
       <div class="font-mono">cand1e.com</div>
     </footer>
   </main>
